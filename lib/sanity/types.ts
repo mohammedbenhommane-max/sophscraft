@@ -11,6 +11,7 @@ export type SanityCollection = {
   nameFR: string
   nameEN: string
   description?: string
+  descriptionEN?: string
   image?: SanityImage
   order?: number
 }

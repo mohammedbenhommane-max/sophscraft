@@ -26,7 +26,7 @@ export async function generateMetadata({ params: paramsPromise }: Props): Promis
   if (!collection) return { title: 'Collection introuvable' }
   const name = params.locale === 'en' ? collection.nameEN : collection.nameFR
   const description =
-    collection.description ??
+    (params.locale === 'en' ? collection.descriptionEN : collection.description) ??
     (params.locale === 'en'
       ? `Discover our ${name} collection — handmade artisan jewelry by SophsCraft.`
       : `Découvrez notre collection ${name} — bijoux artisanaux faits main par SophsCraft.`)
@@ -65,6 +65,7 @@ export default async function CollectionPage({ params: paramsPromise }: Props) {
   if (!collection) notFound()
 
   const collectionName = locale === 'en' ? collection.nameEN : collection.nameFR
+  const collectionDescription = locale === 'en' ? collection.descriptionEN : collection.description
 
   const products = sanityProducts.map((p) => ({
     id: p._id,
@@ -82,8 +83,8 @@ export default async function CollectionPage({ params: paramsPromise }: Props) {
       <div className="bg-beige/40 py-20 text-center">
         <p className="text-gold-ink text-xs uppercase tracking-[0.3em] mb-3">{t('title')}</p>
         <h1 className="font-serif text-5xl text-charcoal">{collectionName}</h1>
-        {collection.description && (
-          <p className="text-muted text-sm mt-3 max-w-md mx-auto">{collection.description}</p>
+        {collectionDescription && (
+          <p className="text-muted text-sm mt-3 max-w-xl mx-auto leading-relaxed">{collectionDescription}</p>
         )}
         <p className="text-muted text-xs mt-2">
           {products.length === 1 ? t('pieces', { count: products.length }) : t('piecesPlural', { count: products.length })}

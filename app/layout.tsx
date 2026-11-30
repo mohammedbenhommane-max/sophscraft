@@ -69,6 +69,7 @@ const localBusinessJsonLd = {
   image: 'https://sophscraft.com/images/logo.png',
   description: 'Bijoux artisanaux faits main. Chaque pièce est unique, créée avec amour et précision.',
   telephone: BUSINESS.phoneIntl,
+  areaServed: [BUSINESS.city, ...BUSINESS.nearbyTowns].map((name) => ({ '@type': 'City', name })),
   address: {
     '@type': 'PostalAddress',
     streetAddress: BUSINESS.street,

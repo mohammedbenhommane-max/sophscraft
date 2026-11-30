@@ -26,7 +26,13 @@ export default defineType({
     }),
     defineField({
       name: 'description',
-      title: 'Description',
+      title: 'Description (FR)',
+      type: 'text',
+      rows: 3,
+    }),
+    defineField({
+      name: 'descriptionEN',
+      title: 'Description (EN)',
       type: 'text',
       rows: 3,
     }),

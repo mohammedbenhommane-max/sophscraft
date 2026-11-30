@@ -31,6 +31,7 @@ const COLLECTION_FIELDS = `
   nameFR,
   nameEN,
   description,
+  descriptionEN,
   image,
   order
 `

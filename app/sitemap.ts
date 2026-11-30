@@ -34,24 +34,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ])
 
-  const productPages = products.flatMap((p) => {
+  // Fiches françaises seulement : les fiches anglaises ne sont pas encore traduites (noindex)
+  const productPages = products.map((p) => {
     const images = p.images?.map((img) => urlFor(img).width(800).url()) ?? []
-    return [
-      {
-        url: `${BASE_URL}/products/${p.slug}`,
-        lastModified: new Date(p._updatedAt),
-        priority: 0.9,
-        alternates: { languages: { fr: `${BASE_URL}/products/${p.slug}`, en: `${BASE_URL}/en/products/${p.slug}` } },
-        ...(images.length > 0 && { images }),
-      },
-      {
-        url: `${BASE_URL}/en/products/${p.slug}`,
-        lastModified: new Date(p._updatedAt),
-        priority: 0.9,
-        alternates: { languages: { fr: `${BASE_URL}/products/${p.slug}`, en: `${BASE_URL}/en/products/${p.slug}` } },
-        ...(images.length > 0 && { images }),
-      },
-    ]
+    return {
+      url: `${BASE_URL}/products/${p.slug}`,
+      lastModified: new Date(p._updatedAt),
+      priority: 0.9,
+      ...(images.length > 0 && { images }),
+    }
   })
 
   const collectionPages = collections.flatMap((c) => [

@@ -9,6 +9,8 @@ export const BUSINESS = {
   city: 'Lasne',
   phone: '0471 56 45 76',
   phoneIntl: '+32471564576',
+  // Communes voisines de Lasne, pour les recherches locales (« bijouterie Braine-l'Alleud »…)
+  nearbyTowns: ['Waterloo', "Braine-l'Alleud", 'La Hulpe', 'Rixensart'],
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Bijoux+Soph%27sCraft+Av.+du+Trianon+2+1380+Lasne',
 }
 

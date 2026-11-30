@@ -46,6 +46,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
                 <br />
                 <a href={`tel:${BUSINESS.phoneIntl}`} className="hover:text-gold transition-colors">{BUSINESS.phone}</a>
               </address>
+              <p className="text-sm text-muted leading-relaxed mt-3">{t('workshopArea')}</p>
             </div>
             <div>
               <h3 className="text-xs uppercase tracking-widest text-gold mb-4">{t('socialLabel')}</h3>

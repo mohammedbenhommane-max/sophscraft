@@ -99,7 +99,8 @@
     "stat3Label": "Google rating",
     "cta": "Create my custom piece",
     "founderRole": "designer and founder, engineer by training",
-    "pressLeSoir": "Featured in Le Soir"
+    "pressLeSoir": "Featured in Le Soir",
+    "location": "Our workshop is in Lasne, in Walloon Brabant, between Waterloo, Braine-l'Alleud, La Hulpe and Rixensart. You are welcome to visit by appointment."
   },
   "contact": {
     "tag": "Get in touch",
@@ -107,6 +108,7 @@
     "subtitle": "A question, a special order, or just a hello? We reply within 24 hours.",
     "emailLabel": "Email",
     "workshopLabel": "Workshop",
+    "workshopArea": "Between Waterloo, Braine-l'Alleud, La Hulpe and Rixensart. Workshop visits by appointment.",
     "socialLabel": "Social media",
     "responseLabel": "Response time",
     "responseText": "We reply to all messages within 24 hours, Monday to Friday.",

@@ -39,10 +39,10 @@ export async function generateMetadata({ params: paramsPromise }: Props): Promis
   return {
     title: name,
     description,
-    alternates: {
-      canonical: params.locale === 'fr' ? frUrl : enUrl,
-      languages: { fr: frUrl, en: enUrl },
-    },
+    // Les fiches anglaises reprennent encore le texte français : on les garde hors de Google
+    // (sans lien hreflang depuis la fiche française) jusqu'à leur traduction
+    alternates: { canonical: params.locale === 'fr' ? frUrl : enUrl },
+    ...(params.locale === 'en' && { robots: { index: false, follow: true } }),
     openGraph: {
       title: name,
       description,

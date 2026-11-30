@@ -99,7 +99,8 @@
     "stat3Label": "Note Google",
     "cta": "Créer mon bijou sur-mesure",
     "founderRole": "créatrice et fondatrice, ingénieure de formation",
-    "pressLeSoir": "Vu dans Le Soir"
+    "pressLeSoir": "Vu dans Le Soir",
+    "location": "Notre atelier se trouve à Lasne, dans le Brabant wallon, entre Waterloo, Braine-l'Alleud, La Hulpe et Rixensart. Vous pouvez y découvrir nos créations sur rendez-vous."
   },
   "contact": {
     "tag": "Nous écrire",
@@ -107,6 +108,7 @@
     "subtitle": "Une question, une commande spéciale, un simple bonjour ? Nous vous répondons sous 24h.",
     "emailLabel": "Email",
     "workshopLabel": "Atelier",
+    "workshopArea": "Entre Waterloo, Braine-l'Alleud, La Hulpe et Rixensart. Visite de l'atelier sur rendez-vous.",
     "socialLabel": "Réseaux sociaux",
     "responseLabel": "Délai de réponse",
     "responseText": "Nous répondons à tous les messages sous 24 heures, du lundi au vendredi.",

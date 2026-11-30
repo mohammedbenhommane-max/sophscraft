@@ -44,6 +44,7 @@ export default async function AboutSection() {
               <p>{t('p1')}</p>
               <p>{t('p2')}</p>
               <p>{t('p3')}</p>
+              <p>{t('location')}</p>
             </div>
             <p className="mt-6 text-sm text-charcoal">
               <span className="font-serif text-base">{BUSINESS.founder}</span>
