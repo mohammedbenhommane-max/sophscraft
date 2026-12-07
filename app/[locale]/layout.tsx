@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params
   return {
     ...staticPageMetadata(locale, ''),
-    ...(locale === 'en' && { title: { absolute: 'SophsCraft — Handmade artisan jewelry', template: '%s | SophsCraft' } }),
+    ...(locale === 'en' && { title: { absolute: 'SophsCraft — Handmade jewelry from Lasne, Belgium', template: '%s | SophsCraft' } }),
   }
 }
 

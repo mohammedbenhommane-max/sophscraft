@@ -21,7 +21,7 @@ const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://sophscraft.com'
 
 export const metadata: Metadata = {
   title: {
-    default: 'SophsCraft — Bijoux artisanaux faits main',
+    default: 'SophsCraft — Bijoux artisanaux faits main à Lasne (Belgique)',
     template: '%s | SophsCraft',
   },
   description: 'Bijoux artisanaux faits main. Chaque pièce est unique, créée avec amour et précision.',
@@ -49,8 +49,8 @@ const organizationJsonLd = {
   '@type': 'Organization',
   name: BUSINESS.name,
   alternateName: BUSINESS.alternateName,
-  url: 'https://sophscraft.com',
-  logo: 'https://sophscraft.com/images/logo.png',
+  url: 'https://www.sophscraft.com',
+  logo: 'https://www.sophscraft.com/images/logo.png',
   contactPoint: {
     '@type': 'ContactPoint',
     email: 'contact@sophscraft.com',
@@ -65,9 +65,9 @@ const localBusinessJsonLd = {
   '@type': 'JewelryStore',
   name: BUSINESS.name,
   alternateName: BUSINESS.alternateName,
-  url: 'https://sophscraft.com',
-  image: 'https://sophscraft.com/images/logo.png',
-  description: 'Bijoux artisanaux faits main. Chaque pièce est unique, créée avec amour et précision.',
+  url: 'https://www.sophscraft.com',
+  image: 'https://www.sophscraft.com/images/logo.png',
+  description: 'Atelier de bijoux artisanaux faits main à Lasne, dans le Brabant wallon : colliers, bracelets, bagues et boucles d’oreilles en pierres naturelles.',
   telephone: BUSINESS.phoneIntl,
   areaServed: [BUSINESS.city, ...BUSINESS.nearbyTowns].map((name) => ({ '@type': 'City', name })),
   address: {
