@@ -60,6 +60,9 @@ export const shopifyRedirects = [
   // Ancienne adresse de l'article, créée avec une faute de frappe
   permanent('/blog/entretien-bijoux-artisanau', '/blog/entretien-bijoux-artisanaux'),
   permanent('/en/blog/entretien-bijoux-artisanau', '/en/blog/entretien-bijoux-artisanaux'),
+  // Bracelet renommé : son ancienne adresse citait une marque de montres
+  permanent('/products/bracelet-style-rolex', '/products/bracelet-maillons-plats-dore'),
+  permanent('/en/products/bracelet-style-rolex', '/en/products/bracelet-maillons-plats-dore'),
 
   permanent('/blogs/:blog/:post', '/blog'),
   permanent('/blogs/:blog', '/blog'),

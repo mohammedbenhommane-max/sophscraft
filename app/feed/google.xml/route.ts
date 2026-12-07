@@ -2,6 +2,7 @@ import { sanityClient } from '@/lib/sanity/client'
 import { urlFor } from '@/lib/sanity/image'
 import { cleanProductName, portableTextToPlain } from '@/lib/seo'
 import { SHIPPING_COUNTRIES, SHIPPING_PRICE } from '@/lib/shop'
+import { feedAttributes } from '@/lib/feed-attributes'
 
 // Flux produits pour Google Merchant Center (fiches gratuites Google Shopping).
 // Google le relit chaque jour ; la version servie est régénérée au plus toutes les heures.
@@ -38,8 +39,10 @@ const xml = (value: string) =>
     .replace(/'/g, '&apos;')
 
 function item(product: FeedProduct) {
-  const title = cleanProductName(product.nameFR).slice(0, 150)
-  const description = (portableTextToPlain(product.descriptionFR) || title).slice(0, 5000)
+  const name = cleanProductName(product.nameFR)
+  const plainDescription = portableTextToPlain(product.descriptionFR)
+  const { title, material, color } = feedAttributes(name, plainDescription, product.collection?.slug)
+  const description = (plainDescription || title).slice(0, 5000)
   const [main, ...others] = (product.images ?? []).map((img) => urlFor(img).width(1200).url())
   const category = GOOGLE_CATEGORIES[product.collection?.slug ?? ''] ?? JEWELRY_CATEGORY
   const shipping = SHIPPING_COUNTRIES.map(
@@ -64,6 +67,8 @@ function item(product: FeedProduct) {
       ${product.collection ? `<g:product_type>${xml(product.collection.nameFR)}</g:product_type>` : ''}
       <g:age_group>adult</g:age_group>
       <g:gender>female</g:gender>
+      ${material ? `<g:material>${xml(material)}</g:material>` : ''}
+      ${color ? `<g:color>${xml(color)}</g:color>` : ''}
       ${shipping}
     </item>`
 }
